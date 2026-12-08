@@ -2,7 +2,8 @@
 
 ## Responses
 - **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
-- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** 1. Shift from market leader to legacy incumbent
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** 
+1. Shift from market leader to legacy incumbent
 2. Higher support, training, and implementation costs
 3. Powerful but cumbersome - becomes the dominant market narrative
 - **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The highest-risk behavior is not switching to a competitor. It is this:
