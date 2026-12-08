@@ -1,21 +1,19 @@
 # Problem Hook & Value Proposition (Module 1)
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md`, part of your submission.
-> Do the lab in the **Module 1 · Lab 2 Guide** (linked from the Module 1 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Lab 1 discovery map lands in `strategic-map.md`.)
-> If we do nothing for 12 months, the company will…
-> The user is currently forced to…
-> We must solve [business risk] by addressing [user pain]…
-> For **[who]**, we will **[value]** because **[urgent why]**.
-
 ## Responses
-- **Chosen path (StreamLine, RouteLogic or your own):** _(not filled in)_
-- **Strategic crisis: if the company does nothing for 12 months, what happens to its market position?:** _(not filled in)_
-- **Moment of misery: what is the user doing outside the product because it is not serving them?:** _(not filled in)_
-- **Problem hook: the business risk and user pain in one urgent sentence:** _(not filled in)_
-- **Value proposition: the new value of your initiative, and why it is urgent to launch now:** _(not filled in)_
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** 1. Shift from market leader to legacy incumbent
+2. Higher support, training, and implementation costs
+3. Powerful but cumbersome - becomes the dominant market narrative
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The highest-risk behavior is not switching to a competitor. It is this:
+
+A coordinator receives an urgent dispatch change and opens Excel before opening Velocity.
+
+At that point, Velocity has lost its role as the operational front-runner. It has become a back-office system used for recordkeeping while real work happens in spreadsheets, messaging apps, and human workarounds.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** Frontline coordinators are turning to spreadsheets, email, and simpler tools because getting urgent work done in Velocity takes too much effort.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** Value proposition - Velocity restores speed to daily logistics operations, reducing user frustration and helping retain customers before simpler competitors become the default choice.
 
 ## Cold-read your own hook
-- **Is the business risk high enough to justify a new initiative?:** _(not filled in)_
-- **Is the moment of misery a systemic problem or an edge case?:** _(not filled in)_
-- **Does the value proposition remove the obstacle you identified?:** _(not filled in)_
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** Yes. Its definitely high
+- **Is the moment of misery a systemic problem or just an edge case?:** Yes its a systemic problem
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** Yes, if framed properly
