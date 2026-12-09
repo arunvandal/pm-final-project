@@ -20,4 +20,4 @@ The moment the process feels most broken: The moment the dispatcher realizes the
 - **The evidence, a specific quote or behavior from the research that proves this:** Primary quote (UXR-02, Fleet dispatcher, mid-size 3PL):
 
 "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system."
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** _(not filled in)_
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** ../../Journey_map.png
