@@ -11,7 +11,7 @@
 A coordinator receives an urgent dispatch change and opens Excel before opening Velocity.
 
 At that point, Velocity has lost its role as the operational front-runner. It has become a back-office system used for recordkeeping while real work happens in spreadsheets, messaging apps, and human workarounds.
-- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** Dispatchers and drivers are moving urgent work to WhatsApp, texts and paper because Velocity makes time-critical actions too slow and too unreliable..
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** Dispatchers and drivers are moving urgent work to WhatsApp, texts and paper because Velocity makes time-critical actions too slow and too unreliable.
 - **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** Value proposition - Velocity restores speed to daily logistics operations, reducing user frustration and helping retain customers before simpler competitors become the default choice.
 
 ## Cold-read your own hook
