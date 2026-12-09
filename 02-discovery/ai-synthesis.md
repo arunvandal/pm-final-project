@@ -58,5 +58,5 @@ Stability, latency and usability issues combine to depress frontline adoption, e
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes
 - **Did it smooth over a critical frustration into a generic bullet point?:** Yes
 - **Did the AI try to suggest features or a roadmap despite the constraints?:** Yes
-- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** _(not filled in)_
-- **Logic leak / hallucination #2:** _(not filled in)_
+- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** None
+- **Logic leak / hallucination #2:** None
