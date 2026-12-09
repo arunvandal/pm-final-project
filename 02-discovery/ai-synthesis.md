@@ -15,14 +15,14 @@ Thematic Synthesis
 Stability failures strike at the worst moments, mid-route and in the field, where recovery is slow and costly. Users describe lost work and downtime, and the behavior is consistent enough that most drivers in the focus group carry paper backups as a matter of routine.
 
 **Critical:** App crashes mid-route on Android 12/13 with long stop lists (~40+), losing the remaining route until it is reloaded from the server.
-**High:** Offline mode does not cache the stop list, leaving a blank route and blocking rural drivers entirely.
+**High:** Offline mode does not cache the stop list, leaving a blank route and blocking rural drivers entirely. 
 **High:** Proof-of-delivery photo uploads fail silently on weak signal (~35% failure), with no retry queue or confirmation, so drivers retake photos repeatedly.
 
 **2. Platform Sync & Data Latency**
 
 Dispatchers and drivers operate on divergent versions of reality. Route changes reach drivers late, and driver status reaches dispatchers late, so neither side can trust the system. The recurring result is wasted driving time and a dashboard that dispatchers treat as unreliable.
 
-**Critical:** Dispatch reassignments take 8–15 minutes to reach the driver app, with no push notification, so drivers act on stale routes.
+**Critical:** Dispatch reassignments take 8–15 minutes to reach the driver app, with no push notification, so drivers act on stale routes. 
 **Medium:** Driver status changes lag 20–60 minutes on the dispatcher dashboard, showing completed stops as "in progress."
 
 **3. Core Workflow Efficiency**
