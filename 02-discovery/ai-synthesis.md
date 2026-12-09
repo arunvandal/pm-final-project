@@ -10,12 +10,15 @@ Executive Summary
 The platform's back-office capabilities, particularly admin reporting, remain a genuine strength, but frontline reliability and usability failures are eroding trust in the product's core promise. Crashes, delayed dispatch propagation and weak offline support push drivers and dispatchers onto parallel systems (WhatsApp, paper manifests, screenshots, texts), which signals that the app is no longer the operational source of truth. This gap between breadth of functionality and day-to-day dependability is now translating into commercial risk, including a competitor evaluation and an at-risk renewal.
 
 Thematic Synthesis
+
 **1. Technical Stability**
 
 Stability failures strike at the worst moments, mid-route and in the field, where recovery is slow and costly. Users describe lost work and downtime, and the behavior is consistent enough that most drivers in the focus group carry paper backups as a matter of routine.
 
 **Critical:** App crashes mid-route on Android 12/13 with long stop lists (~40+), losing the remaining route until it is reloaded from the server.
+
 **High:** Offline mode does not cache the stop list, leaving a blank route and blocking rural drivers entirely. 
+
 **High:** Proof-of-delivery photo uploads fail silently on weak signal (~35% failure), with no retry queue or confirmation, so drivers retake photos repeatedly.
 
 **2. Platform Sync & Data Latency**
@@ -23,6 +26,7 @@ Stability failures strike at the worst moments, mid-route and in the field, wher
 Dispatchers and drivers operate on divergent versions of reality. Route changes reach drivers late, and driver status reaches dispatchers late, so neither side can trust the system. The recurring result is wasted driving time and a dashboard that dispatchers treat as unreliable.
 
 **Critical:** Dispatch reassignments take 8–15 minutes to reach the driver app, with no push notification, so drivers act on stale routes. 
+
 **Medium:** Driver status changes lag 20–60 minutes on the dispatcher dashboard, showing completed stops as "in progress."
 
 **3. Core Workflow Efficiency**
@@ -36,6 +40,7 @@ The highest-frequency frontline actions carry disproportionate friction. Drivers
 Incremental feature accumulation without corresponding removal or reprioritization has buried the actions users need most. Frontline staff report using a small fraction of the product and struggling to find it, which affects both daily efficiency and new-user ramp-up. Enterprise stakeholders frame this as a strategic vulnerability, since a leaner competitor offering focused routing is being evaluated.
 
 **Medium:** Start Route and Mark Delivered sit 2–3 levels deep after recent feature additions, with no configurable home screen.
+
 **Medium:** Navigation complexity prevents same-day onboarding, and new drivers cannot locate key functions such as reporting a failed delivery.
 
 **5. Algorithmic Curation (Route Optimization)**
