@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velocity driver alerts prototype</title>
+<meta name="claude:search" content="Interactive prototype of route-change push alerts for a logistics dispatch app. A dispatcher reassigns a driver’s route, the driver’s phone shows an alert, opening it records acknowledgement automatically, and the dispatcher sees sent, delivered and acknowledged status. Split view with a phone mock and dispatcher console; similar to a delivery-ops dashboard demo.">
+<style>
+:root{--bg:#F2F4F6;--sf:#FFFFFF;--ink:#1B232C;--mut:#5A6672;--ln:#CBD2D9;--ok:#17754F;--okb:#DDF1E7;--wn:#8A5A00;--wnb:#FBEBC8;--rd:#B2401F;--rdb:#F8E1D9;--ac:#2A4FB8;--acb:#E1E8FA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171C;--sf:#1B222A;--ink:#E8ECF0;--mut:#9AA6B2;--ln:#34404B;--ok:#7DD6A9;--okb:#173A2B;--wn:#F2C46B;--wnb:#4A3510;--rd:#F0A58B;--rdb:#4A2318;--ac:#9DB5F5;--acb:#1D2A4F}}
+:root[data-theme="dark"]{--bg:#12171C;--sf:#1B222A;--ink:#E8ECF0;--mut:#9AA6B2;--ln:#34404B;--ok:#7DD6A9;--okb:#173A2B;--wn:#F2C46B;--wnb:#4A3510;--rd:#F0A58B;--rdb:#4A2318;--ac:#9DB5F5;--acb:#1D2A4F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0}.sub{color:var(--mut);margin:4px 0 16px;font-size:14px}
+h2{font-size:16px;margin:0 0 10px}
+.g{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.g{grid-template-columns:1fr}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+.phone{width:300px;height:540px;margin:0 auto 12px;border:8px solid var(--ink);border-radius:32px;background:var(--sf);overflow:hidden;display:flex;flex-direction:column}
+.lock{flex:1;display:flex;flex-direction:column;padding:28px 14px 14px;background:var(--acb)}
+.clock{font-size:44px;font-weight:300;text-align:center;margin:8px 0 18px}
+.notif{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.notif b{display:block}.notif small{color:var(--mut)}
+.none{text-align:center;color:var(--mut);font-size:13px}
+.app{flex:1;display:flex;flex-direction:column;overflow:auto}
+.ah{padding:14px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.stop{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln)}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--wnb);color:var(--wn)}
+.bn{margin:10px 14px;padding:8px 10px;border-radius:8px;background:var(--rdb);color:var(--rd);font-size:13px}
+.act{display:flex;gap:8px;padding:12px 14px;margin-top:auto}
+button{font:inherit;cursor:pointer}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.act .btn{flex:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.t{display:flex;gap:6px;align-items:center;font-size:14px}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);flex:1;min-width:200px}
+.steps{display:flex;gap:8px;margin:10px 0}
+.s{flex:1;padding:10px;border-radius:8px;border:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.s.on{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.s b{display:block;font-size:14px}
+.flag{padding:8px 10px;border-radius:8px;background:var(--rdb);color:var(--rd);font-size:14px;margin-top:8px}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:26px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--ln)}
+.sc{overflow-x:auto}
+.note{color:var(--mut);font-size:13px}
+textarea{width:100%;height:90px;font:12px monospace;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Driver alert notifications prototype</h1>
+<p class="sub">Reassign Elena’s route on the right, then act as Elena on the phone. Acknowledgement is automatic, with no extra taps.</p>
+<div class="g">
+<div>
+ <div class="phone" id="phone"></div>
+ <div class="card"><h2>Device conditions</h2>
+  <div class="row"><label class="t"><input type="checkbox" id="sig" checked> Signal</label>
+  <label class="t"><input type="checkbox" id="ntf" checked> Notifications on</label></div>
+  <p class="note">Turn either off before reassigning to see the edge cases: the route stays at “sent” on the dispatcher’s view.</p></div>
+</div>
+<div>
+ <div class="card"><h2>Dispatcher: reassign Elena’s route</h2>
+  <div class="row"><select id="chg" aria-label="Route change">
+   <option value="0">Move Harbor St to stop 1</option>
+   <option value="1">Add Dock 3 pickup as stop 2</option>
+   <option value="2">Remove Mill Rd (road closed)</option>
+  </select><button class="btn p" id="go">Reassign route</button></div>
+  <div id="stat"></div></div>
+ <div class="card"><h2>Pilot measures</h2><div class="m" id="met"></div>
+  <p class="note">Window: 60 seconds (placeholder). Core driver actions unchanged: Start Route and Mark Delivered are not modified, and acknowledgement adds 0 taps.</p></div>
+ <div class="card"><h2>Event log</h2><div class="sc" id="log"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="csv">Show CSV for export</button></div><div id="csvbox"></div></div>
+</div>
+</div>
+</div>
+<script>
+var CH=[
+ {s:"Harbor St moved to stop 1",f:function(r){var a=r.filter(function(x){return x!="Harbor St"});return ["Harbor St"].concat(a)},c:"Harbor St"},
+ {s:"Dock 3 pickup added as stop 2",f:function(r){var a=r.slice();a.splice(1,0,"Dock 3 pickup");return a},c:"Dock 3 pickup"},
+ {s:"Mill Rd removed (road closed)",f:function(r){return r.filter(function(x){return x!="Mill Rd"})},c:""}
+];
+var S={sig:true,ntf:true,scr:"lock",assigned:["Mill Rd","Oak Ave","Harbor St","Depot Way","Pine Ct"],dev:["Mill Rd","Oak Ave","Harbor St","Depot Way","Pine Ct"],devCh:"",recs:[],n:0,csv:false};
+function $(i){return document.getElementById(i)}
+function tm(d){return d?d.toTimeString().slice(0,8):"-"}
+function sec(a,b){return Math.round((b-a)/1000)}
+function latest(){for(var i=S.recs.length-1;i>=0;i--){if(S.recs[i].st!="superseded")return S.recs[i]}return null}
+function reassign(){
+ var c=CH[+$("chg").value],i;
+ var nr=c.f(S.assigned);
+ if(nr.join()==S.assigned.join()){return}
+ S.assigned=nr;
+ S.recs.forEach(function(r){if(r.st=="sent"||r.st=="delivered")r.st="superseded"});
+ S.recs.push({id:++S.n,sum:c.s,ch:c.c,sent:new Date(),dl:null,ack:null,st:"sent"});
+ render();
+ var id=S.n;setTimeout(function(){var r=latest();if(r&&r.id==id)deliver()},1200);
+}
+function deliver(){
+ var r=latest();
+ if(r&&r.st=="sent"&&S.sig&&S.ntf){r.st="delivered";r.dl=new Date();render()}
+}
+function ack(){
+ var r=latest();
+ if(S.sig){S.dev=S.assigned.slice();if(r){S.devCh=r.ch}}
+ if(r&&S.sig&&r.st!="acknowledged"){r.st="acknowledged";r.ack=new Date()}
+}
+function openApp(){S.scr="app";ack();render()}
+function phone(){
+ var r=latest(),h;
+ if(S.scr=="lock"){
+  h='<div class="lock"><div class="clock">'+new Date().toTimeString().slice(0,5)+'</div>';
+  if(r&&r.st=="delivered"){h+='<button class="notif" id="nt"><b>Route changed</b>'+r.sum+'<br><small>Velocity, just now. Tap to open your route.</small></button>'}
+  else{h+='<p class="none">No notifications</p>'}
+  h+='<div style="margin-top:auto"><button class="btn" id="oa" style="width:100%">Open Velocity manually</button></div></div>';
+ }else{
+  h='<div class="app"><div class="ah"><b>Elena’s route</b><span class="note">'+S.dev.length+' stops</span></div>';
+  if(!S.sig){h+='<div class="bn">No signal. Showing the last synced route.</div>'}
+  S.dev.forEach(function(s,i){h+='<div class="stop"><span>'+(i+1)+'. '+s+'</span>'+(s==S.devCh?'<span class="tag">Changed</span>':'')+'</div>'});
+  h+='<div class="act"><button class="btn p">Start route</button><button class="btn">Mark delivered</button></div>'+
+   '<div class="act" style="margin-top:0;padding-top:0"><button class="btn" id="lk">Lock phone</button></div></div>';
+ }
+ $("phone").innerHTML=h;
+ if($("nt"))$("nt").onclick=openApp;
+ if($("oa"))$("oa").onclick=openApp;
+ if($("lk"))$("lk").onclick=function(){S.scr="lock";render()};
+}
+function status(){
+ var r=latest(),h="";
+ if(!r){$("stat").innerHTML='<p class="note">No reassignments yet. Pick a change and select Reassign route.</p>';return}
+ var now=new Date();
+ function step(n,t,on){return '<div class="s'+(on?' on':'')+'"><b>'+n+'</b>'+(on?tm(t):'waiting')+'</div>'}
+ h='<p class="note" style="margin:10px 0 0">Latest: '+r.sum+'</p><div class="steps">'+
+  step("Sent",r.sent,true)+step("Delivered",r.dl,!!r.dl)+step("Acknowledged",r.ack,!!r.ack)+'</div>';
+ if(r.ack){h+='<p class="note">Acknowledged '+sec(r.sent,r.ack)+' s after sending, recorded on open. “Opened” does not prove “read”.</p>'}
+ else if(sec(r.sent,now)>=20){h+='<div class="flag">Not acknowledged after '+sec(r.sent,now)+' s (demo flag at 20 s). Follow up with Elena.'+(r.st=="sent"?' The alert has not been delivered: check signal and notification settings.':'')+'</div>'}
+ $("stat").innerHTML=h;
+}
+function metrics(){
+ var n=S.recs.length,ok=0,ts=[];
+ S.recs.forEach(function(r){if(r.ack){var d=sec(r.sent,r.ack);ts.push(d);if(d<=60)ok++}});
+ ts.sort(function(a,b){return a-b});
+ var med=ts.length?ts[Math.floor(ts.length/2)]+" s":"-";
+ $("met").innerHTML='<div><div class="big">'+(n?Math.round(ok/n*100)+"%":"-")+'</div><div class="note">Acknowledged within 60 s ('+ok+' of '+n+')</div></div>'+
+  '<div><div class="big">'+med+'</div><div class="note">Median time to acknowledge</div></div>';
+}
+function log(){
+ var h='<table><tr><th>#</th><th>Change</th><th>Sent</th><th>Delivered</th><th>Acknowledged</th><th>Status</th></tr>';
+ if(!S.recs.length)h+='<tr><td colspan="6" class="note">No events yet.</td></tr>';
+ S.recs.slice().reverse().forEach(function(r){h+='<tr><td>'+r.id+'</td><td>'+r.sum+'</td><td>'+tm(r.sent)+'</td><td>'+tm(r.dl)+'</td><td>'+tm(r.ack)+'</td><td>'+r.st+'</td></tr>'});
+ $("log").innerHTML=h+'</table>';
+ if(S.csv){var c="id,change,sent,delivered,acknowledged,status\n";S.recs.forEach(function(r){c+=[r.id,'"'+r.sum+'"',tm(r.sent),tm(r.dl),tm(r.ack),r.st].join(",")+"\n"});
+  $("csvbox").innerHTML='<textarea readonly aria-label="CSV export"></textarea>';$("csvbox").firstChild.value=c}
+ else{$("csvbox").innerHTML=""}
+}
+function render(){phone();status();metrics();log()}
+$("go").onclick=reassign;
+$("sig").onchange=function(){S.sig=this.checked;if(S.sig)deliver();render()};
+$("ntf").onchange=function(){S.ntf=this.checked;if(S.ntf)deliver();render()};
+$("csv").onclick=function(){S.csv=!S.csv;this.textContent=S.csv?"Hide CSV":"Show CSV for export";log()};
+setInterval(function(){status()},1000);
+render();
+</script>
+</body>
+</html>
