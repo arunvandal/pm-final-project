@@ -1,36 +1,34 @@
-# GTM Launch Plan & Success Dashboard (Module 6)
+# GTM Launch Plan, RouteLogic (B2B)
 
-> **Module 6 · ★ Deliverable 6.** Repo file `06-launch/gtm-and-dashboard.md`, part of your submission.
-> Do the lab in the **Module 6 · Lab Guide** (linked from the Module 6 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **GTM Launch Plan & Success Dashboard** slide of your Module 6 final deck.
+| Field | Value |
+|---|---|
+| Feature | Driver alert notifications |
+| Goal | Engagement |
+| Launch tier | M, Targeted |
 
-## Get your prior work ready
-- **The feature you are launching, from your Module 4 PRD (one feature, not a list):** _(not filled in)_
-- **What your Module 5 experiment told you (shipped or iterating), the evidence behind the launch:** _(not filled in)_
-- **Your persona (from Module 2), which anchors your audience:** _(not filled in)_
+## Goal & Audience
+- **Goal:** Engagement, Raise the share of route reassignments acknowledged by the driver in-app within the target window, without slowing core driver actions.
+- **Target audience:** Dispatcher or Coordinator
 
-## Set your goal, then your audience
-- **Primary GTM goal: awareness, engagement or conversion:** _(not filled in)_
-- **Why this goal, for this feature, right now?:** _(not filled in)_
-- **Target audience: the specific segment your goal implies:** _(not filled in)_
+## Launch Tier
+- **M, Targeted**, A medium, focused launch fits because the problem is concentrated in dispatchers and drivers at a few at-risk accounts, so three pilot accounts give clean evidence without spreading a two-engineer team thin. The revenue case is mainly protective: UXR-10 and UXR-04 point to renewal risk and a competitor evaluation, though the research has no contract values or churn data, so figures should come from your account team. Silence would leave the WhatsApp workaround entrenched, drivers unaware of the alerts, and the pilot without evidence of whether dispatchers trust the board. The link from this feature to a saved renewal is still an assumption, so the pilot should aim to show a behavior change, not prove retention.
 
-## Size your launch
-- **Launch tier: S (minimal), M (targeted), L (multi-channel) or XL (full GTM):** _(not filled in)_
-- **Justification: reach, revenue impact and what silence would risk:** _(not filled in)_
-- **Is this a launch or a release?:** _(not filled in)_
+## Channels
+1. **Owned: In-app onboarding**
+2. **Earned: _(not filled in)_**
+3. **Paid: _(not filled in)_**
 
-## Choose your top three channels and plan assets
-- **Channel 1: owned, earned or paid, and why it reaches your audience:** _(not filled in)_
-- **Channel 2: owned, earned or paid, and why:** _(not filled in)_
-- **Channel 3: owned, earned or paid, and why:** _(not filled in)_
-- **Enablement and assets: what Sales, CS and Support need, plus the assets to build:** _(not filled in)_
+## Enablement & Assets
+Demo Video, In-app new feature notifications, step-by-step guide
 
-## Make it executable
-- **Ownership: a named owner per key activity:** _(not filled in)_
-- **Budget and resource gaps:** _(not filled in)_
-- **Timeline: Phase 1 beta, Phase 2 launch moment, Phase 3 post-launch:** _(not filled in)_
+## Ownership, Budget & Timeline
+- **Ownership & budget:** Each activity has an owner by role: the two engineers build the alert, acknowledgement and timestamps, the designer handles the status view and alert copy, the CS lead runs pilot setup and check-ins, and PM own the scale, pivot or kill decision.
+- **Timeline:** Week 1-4 Build and Test
+Week 5 Closed Beta
+Week 5 onwards - Pilot - 3 accounts, weekly metrics and dispatcher check-ins.
+After Pilot take a decision - Scale, pivot or pause
 
-## Define how you'll know it worked
-- **Success metrics: 2 to 3 that match your GTM goal:** _(not filled in)_
+## Success Metrics
+- **Metrics:** Reassignments acknowledged in-app within 1 min. Today its approximately 8-15 min
 - **Bad signal to watch for:** _(not filled in)_
-- **Most likely post-launch decision (double down, iterate, pivot or deprioritize) and what would trigger it:** _(not filled in)_
+- **Likely post-launch decision:** _(not filled in)_
